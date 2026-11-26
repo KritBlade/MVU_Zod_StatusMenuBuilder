@@ -322,6 +322,57 @@
     display: none;
 }
 
+/* ── Sub-tabs ─────────────────────────────────────────────────────────────────────────────────── */
+/* A page's own tabs under its header: the strip, then each tab's panel, which lays its cards out as a page does. A
+   panel not shown carries `hidden`, kept here, as the panel's own display would show it. */
+.smb-ui .smb-subtabs,
+.smb-ui .smb-subtab-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--smb-gap);
+}
+
+.smb-ui .smb-subtab-panel[hidden] {
+    display: none;
+}
+
+/* The strip sits on the canvas and wraps on a narrow page. The tab shown is underlined over its line in the accent ink,
+   which clears 3:1 on the canvas in both themes, where the accent itself does not. */
+.smb-ui .smb-subtab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid var(--smb-border);
+}
+
+.smb-ui .smb-subtab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    margin: 0 0 -1px;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    border-radius: var(--smb-radius-control) var(--smb-radius-control) 0 0;
+    background: none;
+    color: var(--smb-text-muted);
+    font: inherit;
+    cursor: pointer;
+    transition: color var(--smb-motion), border-color var(--smb-motion), background-color var(--smb-motion);
+}
+
+.smb-ui .smb-subtab:hover {
+    background-color: var(--smb-surface-raised);
+    color: var(--smb-text);
+}
+
+.smb-ui .smb-subtab.is-active {
+    border-bottom-color: var(--smb-accent-ink);
+    color: var(--smb-text);
+    font-weight: 600;
+}
+
 /* ── Card (section) ───────────────────────────────────────────────────────────────────────────── */
 .smb-ui .smb-card {
     position: relative;
@@ -753,7 +804,8 @@
 }
 
 /* Controls and buttons on one line, a select or input taking the free width (a preset select with New, Rename and
-   Delete). Buttons that do not fit wrap to the next line; the select or input, sized from zero, never forces a wrap. */
+   Delete). Buttons that do not fit wrap to the next line. On a wide shell the select or input, sized from zero, never
+   forces a wrap; on a narrow one it keeps a readable width and wraps (the 720px rules below). */
 .smb-ui .smb-control-row {
     display: flex;
     flex-wrap: wrap;
@@ -1029,6 +1081,11 @@
     color: var(--smb-accent-ink);
 }
 
+/* An icon whose glyph shows a state that is free or enabled, in the success ink: an icon toggle's open padlock while off. */
+.smb-ui .smb-btn.smb-btn-icon.is-success > i {
+    color: var(--smb-success-ink);
+}
+
 .smb-ui .smb-btn:disabled {
     opacity: 0.5;
     cursor: not-allowed;
@@ -1281,6 +1338,31 @@
     overflow-wrap: anywhere;
 }
 
+/* A flag after a row's name, in its status's ink, and the words it opens under the name. */
+.smb-ui .smb-row-flag {
+    display: inline-grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    margin: 0 0 0 6px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    vertical-align: -0.15em;
+    font: inherit;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.smb-ui :is(.smb-row-flag, .smb-row-flag-words).is-warning {
+    color: var(--smb-warning-ink);
+}
+
+.smb-ui :is(.smb-row-flag, .smb-row-flag-words).is-danger {
+    color: var(--smb-danger-ink);
+}
+
 .smb-ui .smb-row-pills,
 .smb-ui .smb-row-actions {
     display: flex;
@@ -1292,6 +1374,13 @@
 /* A row with no pills or no actions keeps no gap or empty line for them. */
 .smb-ui :is(.smb-row-pills, .smb-row-actions):empty {
     display: none;
+}
+
+/* A select leading a row's actions, which of a group the row's thing uses, is as wide as its longest choice up to a
+   limit, so it sits beside the buttons and never takes their line. */
+.smb-ui .smb-row-actions > .smb-select {
+    width: auto;
+    max-width: 16em;
 }
 
 /* A record holds fields, so it is drawn like a card: its fields stand out on its surface, its header sits on the tinted
@@ -1540,6 +1629,15 @@ dialog.smb-ui.smb-dialog::backdrop {
     font-weight: 600;
 }
 
+/* A line in a status's ink: danger for words that say a whole thing goes, success for the way to a smaller step. */
+.smb-ui .smb-dialog-text > p.is-danger {
+    color: var(--smb-danger-ink);
+}
+
+.smb-ui .smb-dialog-text > p.is-success {
+    color: var(--smb-success-ink);
+}
+
 .smb-ui .smb-dialog-value {
     font-weight: 600;
 }
@@ -1564,7 +1662,7 @@ dialog.smb-ui.smb-dialog::backdrop {
 
 /* ── Focus and motion ─────────────────────────────────────────────────────────────────────────── */
 /* The ring takes the accent ink: a text colour, it clears 3:1 on every surface, a status fill included. */
-.smb-ui :is(.smb-nav-item, .smb-theme-option, .smb-btn, .smb-input, .smb-select, .smb-textarea, .smb-switch, .smb-check, .smb-range, .smb-help-toggle, .smb-collapse, .smb-more, .smb-split-divider, .smb-tree-toggle):focus-visible {
+.smb-ui :is(.smb-nav-item, .smb-theme-option, .smb-subtab, .smb-btn, .smb-input, .smb-select, .smb-textarea, .smb-switch, .smb-check, .smb-range, .smb-help-toggle, .smb-collapse, .smb-more, .smb-split-divider, .smb-tree-toggle):focus-visible {
     outline: 2px solid var(--smb-accent-ink);
     outline-offset: 2px;
 }
@@ -1665,6 +1763,12 @@ dialog.smb-ui.smb-dialog::backdrop {
 
     .smb-ui .smb-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Several fields in one control row share a line two or three at a time, rather than each shrinking past reading
+       (a search box beside four filter dropdowns); a field alone on its line still takes all of it. */
+    .smb-ui .smb-control-row > :is(.smb-input, .smb-select) {
+        flex-basis: 120px;
     }
 
     .smb-ui .smb-card-header {
